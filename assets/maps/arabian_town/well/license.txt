@@ -1,0 +1,11 @@
+Model Information:
+* title:	Brick Well (Arabian)
+* source:	https://sketchfab.com/3d-models/brick-well-arabian-4fd7a2a9662c4593a94230b41a8ab87d
+* author:	Mondels (https://sketchfab.com/IdkCallMeJunia)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Brick Well (Arabian)" (https://sketchfab.com/3d-models/brick-well-arabian-4fd7a2a9662c4593a94230b41a8ab87d) by Mondels (https://sketchfab.com/IdkCallMeJunia) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

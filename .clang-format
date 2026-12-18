@@ -1,0 +1,57 @@
+# Isola code style. Format a file with:  clang-format -i <file>
+# (pip install clang-format, or the clang-tools-extra package of MSYS2)
+---
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: c++17
+
+# --- Layout ------------------------------------------------------------------------------------
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+NamespaceIndentation: All          # everything inside a namespace is indented
+AccessModifierOffset: -4           # public: / private: at the level of the class keyword
+IndentCaseLabels: true
+IndentPPDirectives: AfterHash
+PPIndentWidth: 2
+LineEnding: DeriveLF
+InsertNewlineAtEOF: true
+
+# Code wraps at 140 columns; comments are left as written
+ColumnLimit: 140
+ReflowComments: Never
+PenaltyReturnTypeOnItsOwnLine: 1000
+MaxEmptyLinesToKeep: 2
+
+# --- Braces ------------------------------------------------------------------------------------
+BreakBeforeBraces: Attach          # opening brace on the line of the function, if or loop
+InsertBraces: true                 # every if / else / for / while body gets braces
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: Inline   # one-line accessors inside a class stay on one line
+AllowShortLambdasOnASingleLine: All
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortEnumsOnASingleLine: true
+
+# --- Spacing -----------------------------------------------------------------------------------
+PointerAlignment: Left             # const std::string& s, const char* p
+ReferenceAlignment: Left
+DerivePointerAlignment: false
+SpaceBeforeParens: ControlStatements
+SpaceAfterCStyleCast: false
+Cpp11BracedListStyle: false        # { 0, 0, 0, 0 }
+SpacesBeforeTrailingComments: 2
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 0
+AlignOperands: Align
+AlignAfterOpenBracket: Align
+BreakBeforeBinaryOperators: None
+
+# --- Left alone --------------------------------------------------------------------------------
+SortIncludes: Never                # include order matters (GLEW before GLFW)
+FixNamespaceComments: false
+SeparateDefinitionBlocks: Leave
+...

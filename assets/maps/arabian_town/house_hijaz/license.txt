@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mudbrick House (Arabian)
+* source:	https://sketchfab.com/3d-models/mudbrick-house-arabian-a3cbbc7db6814965a797b890ce046c16
+* author:	IdkCallMeJunia (https://sketchfab.com/IdkCallMeJunia)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mudbrick House (Arabian)" (https://sketchfab.com/3d-models/mudbrick-house-arabian-a3cbbc7db6814965a797b890ce046c16) by IdkCallMeJunia (https://sketchfab.com/IdkCallMeJunia) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

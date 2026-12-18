@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mudbrick Souq (Arabian)
+* source:	https://sketchfab.com/3d-models/mudbrick-souq-arabian-ca58f4d37b3a43e1ad8bafacee28f589
+* author:	Mondels (https://sketchfab.com/IdkCallMeJunia)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mudbrick Souq (Arabian)" (https://sketchfab.com/3d-models/mudbrick-souq-arabian-ca58f4d37b3a43e1ad8bafacee28f589) by Mondels (https://sketchfab.com/IdkCallMeJunia) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

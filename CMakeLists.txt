@@ -47,6 +47,7 @@ endif()
 
 # --- Library -----------------------------------------------------------------------------------
 add_library(isola
+    src/Audio.cpp
     src/Engine.cpp
     src/EngineCore.cpp
     src/Map.cpp
@@ -57,7 +58,8 @@ add_library(isola
     src/Renderer.cpp
     src/Shaders.cpp
     src/Skybox.cpp
-    src/Sponza.cpp
+    src/StaticModel.cpp
+    src/Town.cpp
     src/SunShadow.cpp
     src/Terrain.cpp
     src/Textures.cpp
@@ -65,6 +67,7 @@ add_library(isola
     src/Village.cpp
     src/gui/Gui.cpp
     third_party/stb/stb_image.cpp
+    third_party/miniaudio/miniaudio.cpp
     ${ISOLA_IMGUI_DIR}/imgui.cpp
     ${ISOLA_IMGUI_DIR}/imgui_draw.cpp
     ${ISOLA_IMGUI_DIR}/imgui_tables.cpp
@@ -90,6 +93,7 @@ target_include_directories(isola
     PRIVATE
         src
         third_party/stb
+        third_party/miniaudio
         ${ISOLA_IMGUI_DIR}
         ${ISOLA_IMGUI_DIR}/backends)
 
@@ -101,6 +105,10 @@ target_link_libraries(isola
 if(BUILD_SHARED_LIBS)
     target_compile_definitions(isola PUBLIC ISOLA_SHARED PRIVATE ISOLA_BUILDING)
 endif()
+
+# Third-party code is compiled as it comes: its warnings are not ours to fix
+set_source_files_properties(third_party/miniaudio/miniaudio.cpp PROPERTIES
+    COMPILE_OPTIONS $<IF:$<CXX_COMPILER_ID:MSVC>,/w,-w>)
 
 if(MSVC)
     target_compile_options(isola PRIVATE /W4 /permissive- $<$<BOOL:${ISOLA_WARNINGS_AS_ERRORS}>:/WX>)

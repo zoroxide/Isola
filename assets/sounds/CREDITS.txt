@@ -1,0 +1,31 @@
+Sounds used by the engine's audio (src/Audio.cpp). All were downloaded from OpenGameArt.org.
+
+footsteps/grass_1.flac, grass_2.flac
+    "Grass Foot Step Sounds (Yo Frankie!)" by the Blender Foundation
+    https://opengameart.org/content/grass-foot-step-sounds-yo-frankie
+    License: CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/) - credit required. Unmodified.
+
+footsteps/sand_1..6.flac, footsteps/stone_1..6.flac
+    "Fantozzi's Footsteps (Grass/Sand & Stone)" by Fantozzi
+    https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+    License: CC0
+
+water/splash_1.wav, splash_2.wav
+    "Water Splash and sand footsteps" by Peludo
+    https://opengameart.org/content/water-splash-and-sand-footsteps
+    License: CC0
+
+water/paddle_1.wav, paddle_2.wav
+    "Skippy Fish Water Sound Collection" by jcpmcdonald (water.wav, waterReentry.wav)
+    https://opengameart.org/content/skippy-fish-water-sound-collection
+    License: CC0
+
+ambience/wind_1..3.ogg
+    "Wind" by IgnasD
+    https://opengameart.org/content/wind
+    License: CC0
+
+ambience/wave_1..4.flac
+    "Beach Ocean Waves" by jasinski (recorded at Alki Beach, via freesound.org)
+    https://opengameart.org/content/beach-ocean-waves
+    License: CC0

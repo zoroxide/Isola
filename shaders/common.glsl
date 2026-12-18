@@ -25,6 +25,7 @@ uniform samplerCube skyTex;
 uniform int hasSky;
 uniform mat3 skyRot;
 uniform float skyExposure;
+uniform float skyDim;      // 1 by day, about 0.08 at night: applied to light that is not taken from a panorama
 uniform int skyHDR;
 uniform float skyMaxLod;
 uniform int fogFromSky;
@@ -68,10 +69,13 @@ vec3 skyColor(vec3 d, float lod) {
     return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
 }
 
+// What night does to a daylight colour: darker and bluer
+vec3 nightTint() { return mix(vec3(0.55, 0.70, 1.0), vec3(1.0), skyDim) * skyDim; }
+
 // Diffuse light from the sky hemisphere around normal n
 vec3 skyAmbient(vec3 n) {
     if (hasSky == 1) return skyColor(normalize(n + vec3(0.0, 0.6, 0.0)), max(skyMaxLod - 1.0, 0.0)) * 0.9;
-    return mix(vec3(0.30, 0.28, 0.24), vec3(0.50, 0.62, 0.80), n.y * 0.5 + 0.5);
+    return mix(vec3(0.30, 0.28, 0.24), vec3(0.50, 0.62, 0.80), n.y * 0.5 + 0.5) * nightTint();
 }
 
 // Cheap noise from the tileable noise texture (0..1). One fetch instead of dozens of sin() calls.
@@ -147,7 +151,7 @@ vec2 villageMaskAt(vec2 xz) {
 bool villageMaskCovered(vec2 xz) { return villageMaskAt(xz).g > 0.35; }
 
 vec3 fogBaseColor(vec3 rd) {
-    vec3 fc = fogColor;
+    vec3 fc = fogColor * nightTint();
 #if QUALITY >= 1
     if (hasSky == 1 && fogFromSky == 1)
         fc = skyColor(normalize(vec3(rd.x, 0.04 + max(rd.y, 0.0) * 0.5, rd.z)), max(skyMaxLod - 4.0, 0.0));

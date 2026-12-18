@@ -1,0 +1,80 @@
+# The old town: which building models exist, where each one stands, and the ground between them.
+# Read by src/Town.cpp when the map is loaded; edit and restart to see a change.
+#
+# Coordinates are metres: x runs east, z runs south, the middle of the town is 0 0.
+#
+#   size <half>                 half the side of the square inside the town wall
+#   wall <height>               height of the wall
+#   spawn <x> <z> <yaw>         where the player starts; yaw 0 looks east, 90 south, -90 north
+#   model <key> <file> [nocolors] [novolume] [cell=<metres>]
+#                               a building. nocolors: ignore the file's vertex colours.
+#                               novolume: no baked light inside. cell: size of its light cells.
+#   place <key> <x> <z> <facing>
+#                               one copy of a model, its origin at x z, turned so that its front
+#                               (the side that faces south in the file) faces:
+#                               0 south, 90 east, 180 north, 270 west
+#   pave <x0> <z0> <x1> <z1>    a paved rectangle (whole metres) in the earth of the streets
+#   surface street|paving|wall <albedo image> <normal image> <metres per repeat>
+
+size 47
+wall 5.5
+spawn 0 11 -90
+
+surface street souq/textures/LB_Plaster_baseColor.jpeg souq/textures/LB_Plaster_normal.jpeg 4
+surface paving library/textures/LB_FloorTile_baseColor.jpeg library/textures/LB_FloorTile_normal.jpeg 2.4
+surface wall   mosque/textures/MQ_Mudbrick_baseColor.jpeg mosque/textures/MQ_Mudbrick_normal.jpeg 2.6
+
+model souq      souq/scene.gltf
+model mosque    mosque/scene.gltf
+model library   library/scene.gltf
+model fort      fort/scene.gltf
+model merchant  merchant_house/scene.gltf
+model house     house_two_storey/scene.gltf cell=0.4
+model cottage   house_hijaz/scene.gltf cell=0.4
+model well      well/scene.gltf novolume
+
+# The square, with the well in the middle and a way to each of the four large buildings
+pave -13 -13 13 13
+pave  -3 -17  3 -13
+pave  -3  13  3  17
+pave  13  -3 16   3
+pave -17  -3 -13  3
+place well      0  -1    0
+
+# Around the square: mosque to the north, market to the south, library east, fort west
+place mosque    0 -27    0
+place souq      0  27    0
+place library  25   0  270
+place fort    -24   0   90
+
+# Merchant houses (two floors, open) on three corners
+place merchant  24 -22 270
+place merchant -24  23  90
+place merchant  25  25 180
+
+# The north-west quarter: houses around a yard
+place house   -21 -16    0
+place house   -14.6 -27 90
+place cottage -27 -27    0
+
+# Houses with their backs to the town wall
+place house   -37 -42    0
+place cottage -26 -42.5  0
+place house   -13 -42    0
+place house    13 -42    0
+place cottage  25 -42.5  0
+place house    38 -42    0
+
+place house   -36  42  180
+place house   -12  42  180
+place cottage   1  42.5 180
+place house    14  42  180
+place house    38  42  180
+
+place house   -42 -18   90
+place cottage -42.5 14  90
+place house   -42  33   90
+
+place house    42 -30  270
+place cottage  42.5 -12 270
+place house    42  12  270

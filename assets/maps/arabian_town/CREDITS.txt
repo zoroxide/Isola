@@ -1,0 +1,46 @@
+Arabian old town - building models
+
+All models in this folder are by Mondels (https://sketchfab.com/IdkCallMeJunia), downloaded from Sketchfab
+in the glTF format and used unmodified. Each is licensed under CC-BY-4.0
+(http://creativecommons.org/licenses/by/4.0/): the author must be credited; commercial use is allowed.
+The original license.txt of each model is kept in its folder.
+
+souq/
+  "Mudbrick Souq (Arabian)" by Mondels (https://sketchfab.com/IdkCallMeJunia)
+  https://sketchfab.com/3d-models/mudbrick-souq-arabian-ca58f4d37b3a43e1ad8bafacee28f589
+  CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+merchant_house/
+  "Mudbrick Merchant House (Arabian)" by Mondels (https://sketchfab.com/IdkCallMeJunia)
+  https://sketchfab.com/3d-models/mudbrick-merchant-house-arabian-b96bf2fd4a694a5391f0eb1788cd3001
+  CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+library/
+  "Mudbrick Library (Arabian)" by Mondels (https://sketchfab.com/IdkCallMeJunia)
+  https://sketchfab.com/3d-models/mudbrick-library-arabian-24f752c164864b4e9b411b8fc57edc9f
+  CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+mosque/
+  "Mudbrick Mosque (Arabian)" by IdkCallMeJunia (https://sketchfab.com/IdkCallMeJunia)
+  https://sketchfab.com/3d-models/mudbrick-mosque-arabian-c657382e29cd4195842d12c9e1ba60af
+  CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+fort/
+  "Mudbrick Fort (Arabian)" by Mondels (https://sketchfab.com/IdkCallMeJunia)
+  https://sketchfab.com/3d-models/mudbrick-fort-arabian-9f11f998dd9844cbba4d9f6176ba286c
+  CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+house_two_storey/
+  "Mudbrick House (Arabian)" by IdkCallMeJunia (https://sketchfab.com/IdkCallMeJunia)
+  https://sketchfab.com/3d-models/mudbrick-house-arabian-f90bf4a8c481438f934dc3d95b3071aa
+  CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+house_hijaz/
+  "Mudbrick House (Arabian)" by IdkCallMeJunia (https://sketchfab.com/IdkCallMeJunia)
+  https://sketchfab.com/3d-models/mudbrick-house-arabian-a3cbbc7db6814965a797b890ce046c16
+  CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+well/
+  "Brick Well (Arabian)" by Mondels (https://sketchfab.com/IdkCallMeJunia)
+  https://sketchfab.com/3d-models/brick-well-arabian-4fd7a2a9662c4593a94230b41a8ab87d
+  CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

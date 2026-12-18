@@ -9,7 +9,32 @@ Created using Modern OpenGL (GLFW, GLEW, GLM), modern C++ and finally stb_image 
  - CS633 / CS352 Computer Graphics & linear algebra college courses
 
 # Screenshots
-### New version
+### New version: the old town
+
+<table>
+  <tr>
+    <td><img alt="The square of the old town, with the well and the mosque" src="docs/screenshots/town-square.jpg" /></td>
+    <td><img alt="The whole town inside its wall, from above" src="docs/screenshots/town-overview.jpg" /></td>
+  </tr>
+  <tr>
+    <td><img alt="Inside a merchant house, looking out at the shop front" src="docs/screenshots/town-merchant-house.jpg" /></td>
+    <td><img alt="An upper room of a merchant house, with its carved window screens" src="docs/screenshots/town-upper-room.jpg" /></td>
+  </tr>
+  <tr>
+    <td><img alt="An alley of the covered market" src="docs/screenshots/town-market.jpg" /></td>
+    <td><img alt="The prayer hall of the mosque" src="docs/screenshots/town-mosque.jpg" /></td>
+  </tr>
+  <tr>
+    <td><img alt="The library: the door to the courtyard and its fountain" src="docs/screenshots/town-library-court.jpg" /></td>
+    <td><img alt="The reading room of the library" src="docs/screenshots/town-library.jpg" /></td>
+  </tr>
+  <tr>
+    <td><img alt="A street with two-storey houses" src="docs/screenshots/town-street.jpg" /></td>
+    <td><img alt="The square at sunrise" src="docs/screenshots/town-sunrise.jpg" /></td>
+  </tr>
+</table>
+
+### Previous version: islands and the Sponza palace
 
 <table>
   <tr>
@@ -52,7 +77,7 @@ Created using Modern OpenGL (GLFW, GLEW, GLM), modern C++ and finally stb_image 
 # Using Isola as a library
 
 Isola is a C++17 library: include `<isola/Isola.hpp>`, link `isola::isola`, and the engine gives you a
-window, the world (a procedural island or the Sponza palace), a first-person player and the
+window, the world (the old town, a procedural island or the Sponza palace), a first-person player and the
 built-in settings panel. The [demo](examples/demo/main.cpp) is a complete example.
 
 ```cpp
@@ -63,7 +88,7 @@ int main() try {
     isola::EngineConfig config;
     config.window.title = "My Game";
     config.startMap = isola::Map::Archipelago;
-    config.sky = "assets/panoramas/kloofendal_48d_partly_cloudy_puresky_4k.hdr";
+    config.sky = "assets/panoramas/qwantani_sunrise_puresky_4k.hdr";
 
     isola::Engine engine{config};   // throws isola::Error if it can't start
 
@@ -89,7 +114,7 @@ The public API (all in namespace `isola`, headers in [`include/isola`](include/i
 | --- | --- |
 | `Engine.hpp` | `Engine`: main loop and callbacks, maps, sky and sun, player, graphics, settings panel |
 | `Config.hpp` | `EngineConfig`, `WindowConfig`, `ResourcePaths` (where `shaders/` and `assets/` are) |
-| `Map.hpp` | `Map` (the island presets and `SponzaPalace`), `toString`, `mapFromName` |
+| `Map.hpp` | `Map` (`OldTown`, the island presets and `SponzaPalace`), `toString`, `mapFromName` |
 | `Terrain.hpp`, `Foliage.hpp` | `TerrainParams`, `FoliageParams`: island generation, ocean, grass and trees |
 | `Graphics.hpp` | `GraphicsSettings`, `QualityTier` |
 | `Sky.hpp` | `SkySettings`, `SunSettings` |
@@ -110,26 +135,39 @@ target_link_libraries(my_game PRIVATE isola::isola)
 
 ```
 include/isola/       public headers
-src/               implementation (namespace isola::detail): renderer, terrain, foliage, village, Sponza, GUI
+src/               implementation (namespace isola::detail): renderer, terrain, foliage, village, town, Sponza, GUI
 shaders/           GLSL shaders, loaded at run time
-assets/            textures, panoramas, the Sponza map
+assets/            textures, panoramas, sounds, the town and Sponza maps
 examples/demo/     the demo game
-third_party/       Dear ImGui (git submodule), stb_image
+third_party/       Dear ImGui (git submodule), stb_image, miniaudio
 ```
 
 # Controls
-- **WASD** for moving (**Shift** to sprint / swim faster)
+- **WASD** for moving (**Shift + W** to run, **Shift** to swim faster). The player has momentum:
+  speed builds up and fades over a few steps, and slopes and stairs slow you down
 - **SPACE_BAR** for jumping (swim up while in the water)
 - **C** or **Ctrl** to dive while swimming (or look down and press **W**)
 - **Mouse** cursor for Looking
-- **Tab** to show / hide the settings panel (frees the mouse while it is open)
+- **Esc** to open the pause menu: Resume, Settings (Sound, Graphics, Change Map), Map and Exit to Desktop.
+  Use the mouse, or **Up / Down** to move, **Left / Right** to change a setting, **Enter** to select and **Esc** to go back
+- **Tab** to show / hide the engine control panel (terrain, sky and detailed graphics; frees the mouse while it is open)
 - **M** to switch the minimap (bottom-left) between small and large
 - **Enter** to free / capture the mouse
 
 # Maps
 
-Pick a map in the settings panel (**Tab -> Map**):
+Pick a map in the pause menu (**Esc -> Map**) or in the control panel (**Tab -> Map**):
 
+- **Old Town** (the map the game starts on): a walled desert town of mudbrick buildings around a
+  square with a well - a mosque with its courtyard, a covered market, a library, a fort, merchant
+  houses and smaller homes. The buildings are detailed models (`assets/maps/arabian_town`, about
+  5 million triangles in all) and they are open: walk through the market's alleys
+  and the mosque's prayer hall, climb the stairs to the first floor of the merchant houses, to the
+  library's gallery, to the mosque's roof and the fort's wall-walk, and up the outside stairs of the
+  two-storey houses. Rooms are lit by baked sky and bounce light, and your eye adapts when you step
+  indoors. The town follows the sky you pick, so it gets dark at night.
+  Which building stands where is a text file, `assets/maps/arabian_town/town.layout`: change it and
+  restart to rearrange the town.
 - **Island maps**: Big Island, Archipelago, Mountains, Rolling Hills, Plains, Mesa / Canyons and
   Alpine Peaks - procedurally generated terrain presets (see *World* below).
 - **Sponza Palace**: the Crytek Sponza atrium (glTF, `assets/maps/sponza`), loaded the first time
@@ -142,7 +180,27 @@ Pick a map in the settings panel (**Tab -> Map**):
   Light* and *Eye adaptation* tune the look. With the default sky the sun only reaches the
   upper walls; turn off *Sky / Panorama -> Sun & light from sky* and raise the sun to light the floor.
 
-Start straight into a map with `--map <name>` (any part of the name, e.g. `--map sponza`).
+Start straight into a map with `--map <name>` (any part of the name, e.g. `--map sponza`),
+and under another sky with `--sky <name>` (any part of a file name in `assets/panoramas`, e.g. `--sky night`).
+In the demo the keys **1** - **9** switch map, in the order of the menu.
+
+`--shot <file.bmp>` saves the view and exits; add `--pose x,y,z,yaw,pitch` (once per picture) to
+choose where the pictures are taken from.
+
+# Sky and time of day
+The island is lit by the sky. When an HDR panorama loads, the engine works out the sun's direction,
+colour and strength from it, and also what time of day it shows: a night, dusk or sunset sky is drawn
+dark, lights the island dimly and turns the village lamps on, instead of being brightened to look like
+day. The estimate can be corrected with the *Daylight* slider (Tab -> Sky / Panorama) or
+`SkySettings::daylight`. With a manual sun (`Engine::setSun`, or **T** in the demo) it gets dark as
+the sun goes below the horizon.
+
+# Sound
+The engine plays footsteps (grass, sand, stone and shallow water, in time with the player's steps),
+swimming strokes and splashes, and the sea, heard from the nearest shore and louder the closer you
+are. A wind sound, heard from where the wind blows (the same wind that bends the grass), is off by
+default: turn it on with *Wind* in Esc -> Settings -> Sound, where the volumes are too. Set `EngineConfig::audio = false` to
+turn it off; without a sound device the game simply runs silent. The engine has no music.
 
 # World
 
@@ -173,6 +231,9 @@ Run `build/examples/isola-demo --windowed` from the repository root for a window
   and keep an eye on your oxygen
 - Swaying forests (fir, broadleaf and acacia trees) and wind-blown grass that parts as you walk through it
 - Sun shadows from the terrain and trees, valley fog, sun glow in the haze, bloom and sun rays
+- A cinematic picture: ambient occlusion, a lens flare with a dusty lens when the sun is in view,
+  a film colour grade (cool shadows, warm highlights), film grain and a slight colour fringe
+  towards the corners. Each can be switched off in Esc -> Settings -> Graphics -> Effects
 - Terrain presets, island shape, waves, materials, vegetation, sky, fog and graphics quality are all tweakable in the GUI
 
 # Performance
@@ -188,9 +249,11 @@ The game adapts itself to the GPU it runs on:
 - **Quality tiers** (Potato, Low, Medium, High) change more than resolution: lower tiers compile
   simpler shaders (no normal maps, single-tap shadows, fewer lights, no caustics), turn off
   bloom / sun rays, use less texture filtering, smaller shadow maps and less grass and tree detail.
-- **At runtime** the render resolution adapts every frame, and if even the lowest resolution
-  can't hold the target for a few seconds the game drops a tier (and goes back up when there
-  is headroom).
+  Ambient occlusion is on in High only; the lens flare, lens dirt and film grain are off in Potato and Low.
+- **At runtime**, if the game can't hold the target frame rate for a few seconds it drops a tier
+  (and goes back up when there is headroom). The render resolution is fixed by default; turn on
+  *Dynamic Resolution* (Esc -> Settings -> Graphics) to let it adapt every frame first.
+- **Display mode**: switch between fullscreen and windowed in Esc -> Settings -> Graphics.
 - **`gpu_report.txt`** is written next to the game: GPU, driver, video memory, benchmark
   results, GPU time per pass and any shader compiler messages. Send it along when reporting
   performance problems on a specific machine.
@@ -198,6 +261,14 @@ The game adapts itself to the GPU it runs on:
 # Assets
 HDRI skies (`assets/panoramas`), terrain materials (`assets/textures/terrain`) and the bark / leaf textures
 the tree cards are baked from (`assets/textures/foliage`) are CC0 from [Poly Haven](https://polyhaven.com)
+
+The sounds (`assets/sounds`) are from [OpenGameArt](https://opengameart.org): CC0, except the two
+grass footsteps from the Blender Foundation's *Yo Frankie!* (CC-BY 3.0). See `assets/sounds/CREDITS.txt`.
+Audio playback uses [miniaudio](https://miniaud.io) (public domain / MIT-0), vendored in `third_party/miniaudio`.
+
+The buildings of the old town (`assets/maps/arabian_town`) are eight models by
+[Mondels](https://sketchfab.com/IdkCallMeJunia) from Sketchfab, used unmodified under
+CC-BY 4.0. Titles and links are in `assets/maps/arabian_town/CREDITS.txt`.
 
 The Sponza palace (`assets/maps/sponza`) is the glTF version from the
 [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Sponza)

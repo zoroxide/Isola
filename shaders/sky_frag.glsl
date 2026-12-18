@@ -6,6 +6,7 @@ uniform samplerCube skybox;
 uniform bool hasSkybox;
 uniform mat3 skyRot;      // world direction -> panorama direction
 uniform float exposure;
+uniform float skyDim;     // 1 by day, about 0.08 at night: for the parts that are not the panorama
 uniform int skyHDR;       // 1: tone map with ACES, 0: image is already display-ready
 uniform float blur;       // mip bias for a soft sky
 
@@ -59,6 +60,9 @@ float fbm(vec2 p) {
     return v;
 }
 
+// What night does to a daylight colour: darker and bluer
+vec3 nightTint() { return mix(vec3(0.55, 0.70, 1.0), vec3(1.0), skyDim) * skyDim; }
+
 // Built-in sky used when no panorama is loaded (display space). Its horizon is the
 // terrain fog colour, so distant terrain always melts into the sky.
 vec3 proceduralSky(vec3 dir) {
@@ -73,7 +77,7 @@ vec3 proceduralSky(vec3 dir) {
     // Sun disc, halo and broad glow
     col += sunColor * (pow(toward, 1500.0) * 4.0 + pow(toward, 60.0) * 0.25 + pow(toward, 6.0) * 0.08);
     if (dir.y < 0.0) col = horizonFill ? fogColor : mix(fogColor, vec3(0.32, 0.34, 0.36), smoothstep(0.0, -0.08, dir.y));
-    return clamp(col, 0.0, 1.0);
+    return clamp(col, 0.0, 1.0) * nightTint();
 }
 
 void main() {
@@ -111,7 +115,7 @@ void main() {
         cloudCol += sunColor * pow(max(dot(dir, sun), 0.0), 12.0) * 0.5 * (1.0 - density);
 
         float fade = smoothstep(0.0, 0.18, dir.y);
-        color = mix(color, cloudCol, density * cloudOpacity * fade);
+        color = mix(color, cloudCol * nightTint(), density * cloudOpacity * fade);
     }
 
     if (underwater == 1) color = uwColor * mix(0.6, 1.25, clamp(dir.y * 0.5 + 0.5, 0.0, 1.0));

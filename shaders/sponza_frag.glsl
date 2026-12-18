@@ -5,6 +5,7 @@ in vec3 FragPos;
 in vec3 Normal;
 in vec4 Tangent;
 in vec2 UV;
+in vec3 Tint;
 
 #include "common.glsl"
 
@@ -20,8 +21,9 @@ uniform int hasMetalRough;
 uniform int alphaMask;
 uniform float alphaCutoff;
 
-// Baked light volume (see Sponza::bake): L1 spherical harmonics stored as (b.xyz, a),
-// irradiance towards n = max(a + dot(b, n), 0); 1 = an open sky / full sunlight
+// Baked light volume (see StaticModel::bake): L1 spherical harmonics stored as (b.xyz, a),
+// irradiance towards n = max(a + dot(b, n), 0); 1 = an open sky / full sunlight.
+// The volume lives in the model's own space: worldToLocal undoes the placement.
 uniform sampler3D skyVis;
 uniform sampler3D bounceR;
 uniform sampler3D bounceG;
@@ -31,13 +33,14 @@ uniform vec3 volMin;
 uniform vec3 volCell;
 uniform vec3 volRes;
 uniform float indirectStrength;
+uniform mat4 worldToLocal;
 
 float shEval(vec4 c, vec3 n) { return max(c.w + dot(c.xyz, n), 0.0); }
 
 void main() {
     vec4 albedo = texture(albedoTex, UV) * baseColorFactor;
     if (alphaMask == 1 && albedo.a < alphaCutoff) discard;
-    vec3 base = albedo.rgb;
+    vec3 base = albedo.rgb * Tint;
 
     vec3 light = normalize(-lightDir);
     vec3 v = normalize(viewPos - FragPos);
@@ -65,15 +68,19 @@ void main() {
     vec3 bounce = vec3(0.0), bounceRefl = vec3(0.0);
     if (hasVolume == 1) {
         // Sampled a little off the surface so the cell behind the wall doesn't darken it
-        vec3 uvw = ((FragPos + ng * 0.3 - volMin) / volCell) / volRes;
+        vec3 local = (worldToLocal * vec4(FragPos + ng * 0.3, 1.0)).xyz;
+        mat3 toLocal = mat3(worldToLocal);
+        vec3 nl = toLocal * n;
+        vec3 uvw = ((local - volMin) / volCell) / volRes;
         vec4 s = texture(skyVis, uvw);
         vec4 br = texture(bounceR, uvw), bg = texture(bounceG, uvw), bb = texture(bounceB, uvw);
         // Floor: light through gaps narrower than the volume's cells (and further sky bounces)
-        sky = max(shEval(s, n), 0.012);
-        bounce = vec3(shEval(br, n), shEval(bg, n), shEval(bb, n));
+        sky = max(shEval(s, nl), 0.012);
+        bounce = vec3(shEval(br, nl), shEval(bg, nl), shEval(bb, nl));
 #if QUALITY >= 2
-        skyR = shEval(s, r);
-        bounceRefl = vec3(shEval(br, r), shEval(bg, r), shEval(bb, r));
+        vec3 rl = toLocal * r;
+        skyR = shEval(s, rl);
+        bounceRefl = vec3(shEval(br, rl), shEval(bg, rl), shEval(bb, rl));
 #else
         skyR = sky;
         bounceRefl = bounce;

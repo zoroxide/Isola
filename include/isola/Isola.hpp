@@ -8,9 +8,11 @@
 ///   isola::EngineConfig    start-up settings
 ///   isola::Map             the available worlds
 ///   isola::TerrainParams, isola::FoliageParams, isola::GraphicsSettings, isola::SkySettings, isola::SunSettings
+///   isola::AudioSettings   the player's volume choices
 ///   isola::Key             keyboard keys for input callbacks
 ///   isola::Error           the exception type
 
+#include <isola/Audio.hpp>
 #include <isola/Config.hpp>
 #include <isola/Engine.hpp>
 #include <isola/Error.hpp>

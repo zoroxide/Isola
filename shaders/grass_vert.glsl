@@ -165,7 +165,9 @@ void main() {
     else Fog = vec4(fogBaseColor(normalize(pos - viewPos)), fogAmount(pos));
     FragPos = pos;
     T = t;
-    AO = mix(0.55, 1.0, pow(t, 0.6)) * (1.0 - 0.5 * canopy);
+    // The root is only a little darker than the tip: much darker than the ground it stands on,
+    // and in dim light every blade shows a black stub at its base
+    AO = mix(0.8, 1.0, pow(t, 0.6)) * (1.0 - 0.5 * canopy);
     Shadow = sh;
     gl_Position = viewProj * vec4(pos, 1.0);
 }

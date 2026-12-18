@@ -23,7 +23,7 @@ void main() {
     vec3 n = normalize(Normal);
     if (dot(n, v) < 0.0) n = -n;   // two-sided blades
 
-    vec3 root = BaseColor * vec3(0.6, 0.68, 0.5);
+    vec3 root = BaseColor * vec3(0.78, 0.84, 0.66);
     vec3 tip = BaseColor * vec3(1.35, 1.35, 0.85) + vec3(0.06, 0.07, 0.0);
     vec3 albedo = mix(root, tip, smoothstep(0.0, 1.0, T)) * Variation;
     if (IsFlower > 0.5) albedo = FlowerColor;

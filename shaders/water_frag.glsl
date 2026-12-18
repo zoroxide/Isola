@@ -16,7 +16,7 @@ uniform sampler2D waterDetail;   // rg: ripple normal, b: foam noise, a: height
 
 vec3 skyOrDefault(vec3 d, float lod) {
     if (hasSky == 1) return skyColor(d, lod);
-    return mix(fogColor, vec3(0.25, 0.45, 0.80), smoothstep(0.0, 0.6, d.y));
+    return mix(fogColor, vec3(0.25, 0.45, 0.80), smoothstep(0.0, 0.6, d.y)) * nightTint();
 }
 
 void main() {
